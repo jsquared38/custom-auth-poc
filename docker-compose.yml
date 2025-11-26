@@ -1,0 +1,39 @@
+version: '3.8'
+
+networks:
+    auth-network:
+        driver: bridge
+
+services:
+    mock-oauth2-server:
+        image: ghcr.io/navikt/mock-oauth2-server:2.1.8
+        container_name: mock-oauth2-server
+        networks:
+            auth-network:
+        ports:
+            - "8082:8080"
+    
+    keycloak:
+        image: quay.io/keycloak/keycloak:26.2.5
+        container_name: keycloak
+        depends_on:
+            - mock-oauth2-server
+        networks:
+            auth-network:
+        environment:
+            - KC_BOOTSTRAP_ADMIN_USERNAME=admin
+            - KC_BOOTSTRAP_ADMIN_PASSWORD=admin
+            - KC_DB=dev-file
+            - KC_DB_URL_DATABASE=/opt/keycloak/data/h2/keycloakdb
+            - KC_IMPORT=/opt/keycloak/data/import/keycloak-realm.json
+            - KC_HOSTNAME=keycloak
+            - KC_HOSTNAME_PORT=8081
+            - KC_HOSTNAME_STRICT=false
+            - KC_HTTP_ENABLED=true
+        volumes:
+            - ./keycloak_data:/opt/keycloak/data
+        ports:
+            - "8081:8080"
+        command: start-dev
+volumes:
+  keycloak_data:

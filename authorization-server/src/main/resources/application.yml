@@ -1,0 +1,15 @@
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: my-client
+            client-secret: TIYIcfNwcpQZg3sgx4aHvOOrp7bMfljQ
+            authorization-grant-type: authorization_code
+            redirect-uri: "http://localhost:8080/login/oauth2/code/keycloak"
+            # redirect-uri: "http://localhost:8080/login/oauth2/code/my-client"
+            scope: openid,profile,email
+        provider:
+          keycloak:
+            issuer-uri: http://keycloak:8081/realms/test_realm
