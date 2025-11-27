@@ -35,8 +35,10 @@ build/
 **.cer
 
 ### Keycloak ###
-keycloak_data/
 realm.json
+
+### Output ###
+output/
 
 ### Ad-hoc ###
 adhoc/

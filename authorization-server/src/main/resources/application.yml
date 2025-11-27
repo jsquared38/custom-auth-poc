@@ -1,11 +1,13 @@
 spring:
+  application:
+    name: poc-authorization-server
   security:
     oauth2:
       client:
         registration:
           keycloak:
-            client-id: my-client
-            client-secret: TIYIcfNwcpQZg3sgx4aHvOOrp7bMfljQ
+            client-id: spring-authorization-server
+            client-secret: we1wkhJl76HT1eQypfTTHRrY1aZCX2F9
             authorization-grant-type: authorization_code
             redirect-uri: "http://localhost:8080/login/oauth2/code/keycloak"
             # redirect-uri: "http://localhost:8080/login/oauth2/code/my-client"
