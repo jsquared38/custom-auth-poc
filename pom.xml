@@ -18,6 +18,7 @@
 	<modules>
 		<module>authorization-server</module>
 		<module>keycloak-mapper</module>
+		<module>oauth2-client</module>
 	</modules>
 
 	<properties>

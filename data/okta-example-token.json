@@ -1,0 +1,30 @@
+{
+  "headers" : {
+    "kid" : "Kw8Np5jR3xVmQtLhYfDc2BzAe7GsUi9rXnW4kM6oP1T",
+    "alg" : "RS256"
+  },
+  "expires_at" : "2025-12-04T08:12:30Z",
+  "claims" : {
+    "scp" : [ "offline_access", "profile", "openid" ],
+    "sub" : "jane.doe@example.com",
+    "ver" : 1,
+    "department_name" : "Product Management",
+    "iss" : "http://mock-oauth2-server:8080/default",
+    "groups" : [ "MyApp--app-admin", "MyApp--app-owner" ],
+    "abbreviation" : "PM",
+    "department_number" : "67890",
+    "group_membership" : [ "acme-product-manager", "acme-team-lead", "acme-reviewer" ],
+    "aud" : [ "keycloak-client" ],
+    "uid" : "00ub9x5yz8kpQr2sT678",
+    "full_name" : "Jane Doe",
+    "user_id" : "janedoe",
+    "auth_time" : 1733295150,
+    "employee_number" : "54321",
+    "exp" : "2025-12-04T08:12:30Z",
+    "iat" : "2025-12-03T08:12:30Z",
+    "jti" : "AT.xH7kR2pW9vL3mQ5nF8dC1aB4tY6jE2uZ9sK7oM3iN4G",
+    "email" : "jane.doe@example.com",
+    "cid" : "0oa8xr6bc9kgM5nP7890"
+  },
+  "issued_at" : "2025-12-03T08:12:30Z"
+}

@@ -1,0 +1,25 @@
+{
+  "sub": "jane.doe@example.com",
+  "email": "jane.doe@example.com",
+  "email_verified": true,
+  "name": "Jane Doe",
+  "given_name": "Jane",
+  "family_name": "Doe",
+  "preferred_username": "janedoe",
+  "user_id": "janedoe",
+  "uid": "00ub9x5yz8kpQr2sT678",
+  "employee_number": "54321",
+  "full_name": "Jane Doe",
+  "department_name": "Product Management",
+  "department_number": "67890",
+  "abbreviation": "PM",
+  "group_membership": [
+    "acme-product-manager",
+    "acme-team-lead",
+    "acme-reviewer"
+  ],
+  "groups": [
+    "MyApp--app-admin",
+    "MyApp--app-owner"
+  ]
+}

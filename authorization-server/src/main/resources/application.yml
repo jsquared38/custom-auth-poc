@@ -1,17 +1,17 @@
+server:
+  port: 8080
+  forward-headers-strategy: native
+  servlet:
+    session:
+      cookie:
+        name: AUTH_SERVER_SESSION
+
 spring:
   application:
-    name: poc-authorization-server
-  security:
-    oauth2:
-      client:
-        registration:
-          keycloak:
-            client-id: spring-authorization-server
-            client-secret: we1wkhJl76HT1eQypfTTHRrY1aZCX2F9
-            authorization-grant-type: authorization_code
-            redirect-uri: "http://localhost:8080/login/oauth2/code/keycloak"
-            # redirect-uri: "http://localhost:8080/login/oauth2/code/my-client"
-            scope: openid,profile,email
-        provider:
-          keycloak:
-            issuer-uri: http://keycloak:8081/realms/test_realm
+    name: spring-authorization-server
+  profiles:
+    active: keycloak
+
+logging:
+  level:
+    org.springframework.security: DEBUG

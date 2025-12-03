@@ -1,0 +1,15 @@
+# Profile: mock - Delegates authentication directly to Mock OAuth2 Server (bypass Keycloak)
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          mock:
+            client-id: spring-authorization-server
+            client-secret: secret
+            authorization-grant-type: authorization_code
+            redirect-uri: "http://localhost:8080/login/oauth2/code/mock"
+            scope: openid,profile,email
+        provider:
+          mock:
+            issuer-uri: http://localhost:8082/default

@@ -238,7 +238,6 @@ if [ -z "$MAPPER_EXISTS" ] || [ "$MAPPER_EXISTS" = "null" ]; then
             "identityProviderAlias": "mock-oauth2",
             "identityProviderMapper": "okta-claim-mapper",
             "config": {
-                "syncMode": "INHERIT",
                 "autoCreateRoles": "true"
             }
         }')
@@ -270,8 +269,11 @@ if [ -z "$CLIENT_EXISTS" ] || [ "$CLIENT_EXISTS" = "null" ]; then
             "enabled": true,
             "clientAuthenticatorType": "client-secret",
             "secret": "we1wkhJl76HT1eQypfTTHRrY1aZCX2F9",
-            "redirectUris": ["http://localhost:8080/login/oauth2/code/keycloak"],
+            "redirectUris": ["http://localhost:8080/login/oauth2/code/keycloak", "http://localhost:8080/*"],
             "webOrigins": ["http://localhost:8080"],
+            "attributes": {
+                "post.logout.redirect.uris": "http://localhost:8080/*"
+            },
             "standardFlowEnabled": true,
             "directAccessGrantsEnabled": false,
             "publicClient": false,

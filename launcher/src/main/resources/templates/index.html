@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IAM Demo - Client Launcher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 75%, #f5576c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            text-align: center;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+            text-align: center;
+        }
+        .clients {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .client-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: block;
+        }
+        .client-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+        .client-card.advanced {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .client-card.advanced:hover {
+            box-shadow: 0 20px 40px rgba(240, 147, 251, 0.4);
+        }
+        .client-card h2 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+        .client-card .port {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        .client-card .description {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .client-card .flow {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            margin-top: 15px;
+        }
+        .arrow {
+            font-size: 1.2em;
+            margin: 5px 0;
+        }
+        .info-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+        .info-box h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .info-box li {
+            color: #666;
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        .info-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 IAM Demo</h1>
+        <p class="subtitle">Spring Authorization Server with Client-Based IDP Routing</p>
+
+        <div class="info-box">
+            <h3>📋 Architecture Overview</h3>
+            <ul>
+                <li><strong>Authorization Server:</strong> Port 8080 (Spring Authorization Server)</li>
+                <li><strong>Default Client:</strong> Port 9090 → Direct to Mock OAuth2</li>
+                <li><strong>Advanced Client:</strong> Port 9091 → Through Keycloak → Mock OAuth2</li>
+                <li>Each client has isolated sessions</li>
+            </ul>
+        </div>
+
+        <div class="clients">
+            <a th:href="${defaultClientUrl}" class="client-card" target="_blank">
+                <h2>🟦 Default Client</h2>
+                <div class="port">Port 9090</div>
+                <div class="description">
+                    Simple OAuth2 flow directly to the Mock OAuth2 Server
+                </div>
+                <div class="flow">
+                    <div class="arrow">Client (9090)</div>
+                    <div class="arrow">↓</div>
+                    <div class="arrow">Auth Server (8080)</div>
+                    <div class="arrow">↓</div>
+                    <div class="arrow">Mock OAuth2 (8082)</div>
+                </div>
+            </a>
+
+            <a th:href="${advancedClientUrl}" class="client-card advanced" target="_blank">
+                <h2>🟪 Advanced Client</h2>
+                <div class="port">Port 9091</div>
+                <div class="description">
+                    Advanced OAuth2 flow through Keycloak with upstream IDP federation
+                </div>
+                <div class="flow">
+                    <div class="arrow">Client (9091)</div>
+                    <div class="arrow">↓</div>
+                    <div class="arrow">Auth Server (8080)</div>
+                    <div class="arrow">↓</div>
+                    <div class="arrow">Keycloak (8081)</div>
+                    <div class="arrow">↓</div>
+                    <div class="arrow">Mock OAuth2 (8082)</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

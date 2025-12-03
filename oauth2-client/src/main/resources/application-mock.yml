@@ -1,0 +1,16 @@
+# Profile: mock - Use Mock OAuth2 Server directly (bypass Keycloak)
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          my-auth-server:
+            provider: my-auth-server
+            client-id: oauth2-client
+            client-secret: client-secret
+            authorization-grant-type: authorization_code
+            redirect-uri: http://localhost:9090/login/oauth2/code/my-auth-server
+            scope: openid,profile,email
+        provider:
+          my-auth-server:
+            issuer-uri: http://localhost:8080

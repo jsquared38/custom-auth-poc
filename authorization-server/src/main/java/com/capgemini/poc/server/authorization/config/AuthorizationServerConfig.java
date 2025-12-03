@@ -43,15 +43,17 @@ public class AuthorizationServerConfig {
 
     @Bean
     RegisteredClientRepository registeredClientRepository() {
-        RegisteredClient registeredClient = RegisteredClient.withId(UUID.randomUUID().toString())
-                .clientId("my-client")
-                .clientSecret("{noop}secret")
+        RegisteredClient oauthClient = RegisteredClient.withId(UUID.randomUUID().toString())
+                .clientId("oauth2-client")
+                .clientSecret("{noop}client-secret")
                 .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
-                .redirectUri("http://localhost:8080/callback")
+                .redirectUri("http://localhost:9090/login/oauth2/code/my-auth-server")
+                .redirectUri("http://localhost:9090/*") // Allow wildcard for post-logout redirects
                 .scope("openid")
                 .scope("profile")
+                .scope("email")
                 .build();
-        return new InMemoryRegisteredClientRepository(registeredClient);
+        return new InMemoryRegisteredClientRepository(oauthClient);
     }
 
     @Bean

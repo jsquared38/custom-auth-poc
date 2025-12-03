@@ -1,0 +1,25 @@
+{
+  "sub": "user@example.com",
+  "email": "john.doe@example.com",
+  "email_verified": true,
+  "name": "John Doe",
+  "given_name": "John",
+  "family_name": "Doe",
+  "preferred_username": "jdoe",
+  "user_id": "jdoe",
+  "uid": "unique-user-id-12345",
+  "employee_number": "98765",
+  "full_name": "John Doe",
+  "department_name": "Engineering",
+  "department_number": "12345",
+  "abbreviation": "ENG",
+  "group_membership": [
+    "acme-admin",
+    "acme-developer",
+    "acme-viewer"
+  ],
+  "groups": [
+    "MyApp--app-view",
+    "MyApp--app-admin"
+  ]
+}

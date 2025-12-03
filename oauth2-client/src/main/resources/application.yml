@@ -1,0 +1,25 @@
+server:
+  port: 9090
+  forward-headers-strategy: native
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        name: OAUTH2_CLIENT_SESSION
+        path: /
+        secure: false
+        same-site: lax
+        http-only: true
+        max-age: 1800
+
+spring:
+  application:
+    name: oauth2-client
+  profiles:
+    active: keycloak
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.security.oauth2: TRACE
+    org.springframework.web.client: DEBUG
