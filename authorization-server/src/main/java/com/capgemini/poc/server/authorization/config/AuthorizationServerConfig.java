@@ -1,6 +1,8 @@
 package com.capgemini.poc.server.authorization.config;
 
 import java.util.UUID;
+
+import com.capgemini.poc.server.authorization.filter.PreAuthPolicyFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
@@ -14,6 +16,7 @@ import org.springframework.security.oauth2.server.authorization.client.Registere
 import org.springframework.security.oauth2.server.authorization.config.annotation.web.configurers.OAuth2AuthorizationServerConfigurer;
 import org.springframework.security.oauth2.server.authorization.settings.AuthorizationServerSettings;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import com.capgemini.poc.server.authorization.util.JwksUtil;
 import com.nimbusds.jose.jwk.JWKSet;
 import com.nimbusds.jose.jwk.RSAKey;
@@ -24,9 +27,23 @@ import com.nimbusds.jose.proc.SecurityContext;
 @EnableWebSecurity
 public class AuthorizationServerConfig {
 
+    /**
+     * Security filter chain for policy control endpoints (unsecured for POC)
+     */
+    @Bean
+    @Order(0)
+    SecurityFilterChain policyEndpointsSecurityFilterChain(HttpSecurity http) throws Exception {
+        http
+            .securityMatcher("/policy/**")
+            .authorizeHttpRequests(authorize -> authorize.anyRequest().permitAll())
+            .csrf(csrf -> csrf.disable());
+        return http.build();
+    }
+
     @Bean
     @Order(1)
-    SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http)
+    SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http, 
+                                                                PreAuthPolicyFilter preAuthPolicyFilter)
             throws Exception {
         OAuth2AuthorizationServerConfigurer authorizationServerConfigurer = 
             new OAuth2AuthorizationServerConfigurer();
@@ -37,7 +54,9 @@ public class AuthorizationServerConfig {
                 .with(authorizationServerConfigurer, (authorizationServer) ->
                     authorizationServer.oidc(Customizer.withDefaults())
                 )
-                .oauth2Login(Customizer.withDefaults());
+                .oauth2Login(Customizer.withDefaults())
+                // Add pre-auth policy filter before authentication
+                .addFilterBefore(preAuthPolicyFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
 

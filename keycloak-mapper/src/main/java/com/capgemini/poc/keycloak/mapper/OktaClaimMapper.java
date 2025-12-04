@@ -208,6 +208,25 @@ public class OktaClaimMapper extends AbstractClaimMapper {
                 .map(String.class::cast)
                 .toList(); // Java 16+ toList() for immutable list
             
+            System.out.println("DEBUG: Syncing roles for user " + user.getUsername() + ": " + roles);
+            
+            // IMPORTANT: Remove all existing realm roles first to ensure sync
+            // This ensures that if roles change upstream, we remove old roles
+            var currentRoles = user.getRealmRoleMappingsStream().toList();
+            System.out.println("DEBUG: Current roles before sync: " + currentRoles.stream()
+                .map(r -> r.getName()).toList());
+            
+            // Remove all existing realm roles (except default roles)
+            currentRoles.forEach(role -> {
+                // Don't remove default roles like "offline_access" and "uma_authorization"
+                if (!role.getName().equals("offline_access") && 
+                    !role.getName().equals("uma_authorization") &&
+                    !role.getName().equals("default-roles-" + realm.getName())) {
+                    System.out.println("DEBUG: Removing role: " + role.getName());
+                    user.deleteRoleMapping(role);
+                }
+            });
+            
             // Store as user attribute for reference
             user.setAttribute(ROLE_ASSIGNMENT_CLAIM, roles);
             
@@ -217,18 +236,27 @@ public class OktaClaimMapper extends AbstractClaimMapper {
                 
                 if (role == null && autoCreateRoles) {
                     // Auto-create the role if it doesn't exist
+                    System.out.println("DEBUG: Auto-creating role: " + roleName);
                     role = realm.addRole(roleName);
                     role.setDescription("Auto-created from Okta claim: group_membership");
                 }
                 
                 if (role != null) {
                     // Assign the role to the user
+                    System.out.println("DEBUG: Granting role: " + roleName);
                     user.grantRole(role);
+                } else {
+                    System.out.println("DEBUG: Role not found and autoCreateRoles=false: " + roleName);
                 }
                 
                 // Also store as attribute for reference
                 user.setAttribute("role." + roleName, List.of("true"));
             });
+            
+            System.out.println("DEBUG: Roles after sync: " + user.getRealmRoleMappingsStream()
+                .map(r -> r.getName()).toList());
+        } else {
+            System.out.println("DEBUG: No group_membership claim found or not a List");
         }
         
         // Map application groups (groups array)

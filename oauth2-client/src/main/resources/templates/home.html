@@ -12,84 +12,89 @@
         }
         
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: #f5f7fa;
-            padding: 20px;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #fafafa;
+            padding: 24px;
         }
         
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 30px 40px;
-            border-radius: 15px;
-            margin-bottom: 30px;
+            background: white;
+            padding: 24px 32px;
+            border-radius: 4px;
+            margin-bottom: 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-top: 4px solid #1976d2;
         }
         
         .user-info {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 16px;
         }
         
         .avatar {
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
-            background: white;
+            background: #1976d2;
+            color: white;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 24px;
+            font-size: 20px;
+            font-weight: 500;
         }
         
         .user-details h2 {
-            font-size: 24px;
-            margin-bottom: 5px;
+            font-size: 20px;
+            font-weight: 400;
+            color: #212121;
+            margin-bottom: 4px;
         }
         
         .user-details p {
-            opacity: 0.9;
-            font-size: 14px;
+            font-size: 13px;
+            color: #757575;
         }
         
         .logout-btn {
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            border: 2px solid white;
-            padding: 10px 30px;
-            border-radius: 25px;
+            background: white;
+            color: #1976d2;
+            border: 1px solid #1976d2;
+            padding: 8px 24px;
+            border-radius: 4px;
             cursor: pointer;
-            font-size: 16px;
-            font-weight: 600;
-            transition: all 0.3s;
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
         }
         
         .logout-btn:hover {
-            background: white;
-            color: #667eea;
+            background: #e3f2fd;
         }
         
         .container {
-            max-width: 1400px;
+            max-width: 1200px;
             margin: 0 auto;
         }
         
         .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
         }
         
         .card {
             background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
         
         .card-full {
@@ -97,10 +102,10 @@
         }
         
         .card-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #212121;
+            margin-bottom: 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -109,16 +114,16 @@
         .card-title-left {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
         
         .card-icon {
-            font-size: 24px;
+            font-size: 20px;
         }
         
         .info-item {
-            padding: 10px 0;
-            border-bottom: 1px solid #eee;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
         }
         
         .info-item:last-child {
@@ -126,177 +131,248 @@
         }
         
         .info-label {
-            font-size: 12px;
-            color: #666;
+            font-size: 11px;
+            color: #757575;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
         
         .info-value {
             font-size: 14px;
-            color: #333;
+            color: #212121;
             word-break: break-all;
-        }
-        
-        .token-box {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
-            font-family: 'Courier New', monospace;
-            font-size: 11px;
-            color: #333;
-            word-break: break-all;
-            max-height: 200px;
-            overflow-y: auto;
-            margin-top: 10px;
             line-height: 1.5;
         }
         
+        .token-box {
+            background: #f5f5f5;
+            padding: 16px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 11px;
+            color: #212121;
+            word-break: break-all;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 8px;
+            line-height: 1.6;
+            border: 1px solid #e0e0e0;
+        }
+        
         .json-box {
-            background: #1e1e1e;
-            padding: 15px;
-            border-radius: 8px;
-            font-family: 'Courier New', monospace;
+            background: #263238;
+            padding: 16px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
             font-size: 12px;
-            color: #d4d4d4;
+            color: #aed581;
             max-height: 400px;
             overflow-y: auto;
-            margin-top: 10px;
+            margin-top: 8px;
             white-space: pre;
-        }
-        
-        .json-key {
-            color: #9cdcfe;
-        }
-        
-        .json-string {
-            color: #ce9178;
-        }
-        
-        .json-number {
-            color: #b5cea8;
+            border: 1px solid #37474f;
         }
         
         .claims-list {
             list-style: none;
-            margin-top: 10px;
+            margin-top: 8px;
         }
         
         .claims-list li {
             padding: 10px 12px;
-            background: #f8f9fa;
-            margin-bottom: 5px;
-            border-radius: 5px;
+            background: #f5f5f5;
+            margin-bottom: 4px;
+            border-radius: 2px;
             font-size: 13px;
-            font-family: 'Courier New', monospace;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            border-left: 3px solid #e0e0e0;
         }
         
         .claim-key {
-            font-weight: 600;
-            color: #667eea;
+            font-weight: 500;
+            color: #1976d2;
             display: inline-block;
-            min-width: 150px;
+            min-width: 180px;
         }
         
         .claim-value {
-            color: #333;
+            color: #212121;
         }
         
         .badge {
             display: inline-block;
-            padding: 4px 12px;
-            border-radius: 12px;
+            padding: 4px 8px;
+            border-radius: 2px;
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
         
         .badge-success {
-            background: #d4edda;
-            color: #155724;
+            background: #c8e6c9;
+            color: #2e7d32;
         }
         
         .badge-danger {
-            background: #f8d7da;
-            color: #721c24;
-        }
-        
-        .badge-info {
-            background: #d1ecf1;
-            color: #0c5460;
-        }
-        
-        .tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #eee;
-        }
-        
-        .tab {
-            padding: 10px 20px;
-            cursor: pointer;
-            border: none;
-            background: none;
-            font-size: 14px;
-            font-weight: 600;
-            color: #666;
-            border-bottom: 3px solid transparent;
-            transition: all 0.3s;
-        }
-        
-        .tab:hover {
-            color: #667eea;
-        }
-        
-        .tab.active {
-            color: #667eea;
-            border-bottom-color: #667eea;
-        }
-        
-        .tab-content {
-            display: none;
-        }
-        
-        .tab-content.active {
-            display: block;
+            background: #ffcdd2;
+            color: #c62828;
         }
         
         .scope-list {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-top: 10px;
+            margin-top: 8px;
         }
         
         .scope-badge {
-            background: #667eea;
-            color: white;
-            padding: 6px 14px;
-            border-radius: 16px;
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 6px 12px;
+            border-radius: 12px;
             font-size: 12px;
             font-weight: 500;
+            border: 1px solid #bbdefb;
         }
         
         .copy-btn {
-            background: #667eea;
+            background: #1976d2;
             color: white;
             border: none;
             padding: 6px 16px;
-            border-radius: 6px;
-            font-size: 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: background 0.2s;
+            margin-bottom: 8px;
         }
         
         .copy-btn:hover {
-            background: #5568d3;
+            background: #1565c0;
         }
         
         .copy-btn:active {
-            background: #4556b8;
+            background: #0d47a1;
+        }
+        
+        .section-separator {
+            margin: 16px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .roles-highlight {
+            background: #fff8e1;
+            border-left: 4px solid #ffa726;
+            padding: 16px;
+            margin: 16px 0;
+            border-radius: 4px;
+        }
+        
+        .roles-highlight .info-label {
+            color: #e65100;
+        }
+        
+        .role-badge {
+            background: #ffe0b2;
+            color: #e65100;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            margin-right: 6px;
+            display: inline-block;
+            margin-bottom: 6px;
+            border: 1px solid #ffcc80;
+        }
+        
+        .policy-controls {
+            background: #e3f2fd;
+            border-left: 4px solid #1976d2;
+            padding: 16px;
+            margin: 16px 0;
+            border-radius: 4px;
+        }
+        
+        .policy-status {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .policy-item {
+            flex: 1;
+            background: white;
+            padding: 12px;
+            border-radius: 4px;
+            border: 1px solid #bbdefb;
+        }
+        
+        .policy-label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .policy-value {
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .policy-value.allow {
+            color: #2e7d32;
+        }
+        
+        .policy-value.deny {
+            color: #c62828;
+        }
+        
+        .policy-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+        }
+        
+        .policy-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .policy-btn.allow {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .policy-btn.allow:hover {
+            background: #388e3c;
+        }
+        
+        .policy-btn.deny {
+            background: #f44336;
+            color: white;
+        }
+        
+        .policy-btn.deny:hover {
+            background: #c62828;
+        }
+        
+        .policy-btn.reset {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .policy-btn.reset:hover {
+            background: #f57c00;
         }
     </style>
 </head>
@@ -315,7 +391,7 @@
             </form>
         </div>
         
-        <!-- User Info Card -->
+        <!-- User Info and Scopes Card -->
         <div class="cards">
             <div class="card">
                 <div class="card-title">
@@ -352,6 +428,33 @@
             </div>
         </div>
         
+        <!-- Roles Card (Highlighted) -->
+        <div class="card card-full" th:if="${idTokenClaims}">
+            <div class="card-title">
+                <div class="card-title-left">
+                    <span class="card-icon">🛡️</span>
+                    <span>Roles & Groups</span>
+                </div>
+            </div>
+            <div class="roles-highlight" th:if="${idTokenClaims.containsKey('roles') || idTokenClaims.containsKey('group_membership')}">
+                <div class="info-item" th:if="${idTokenClaims.containsKey('roles')}">
+                    <div class="info-label">Roles</div>
+                    <div>
+                        <span class="role-badge" th:each="role : ${#strings.arraySplit(idTokenClaims['roles'], ',')}" th:text="${role}">role</span>
+                    </div>
+                </div>
+                <div class="info-item" th:if="${idTokenClaims.containsKey('group_membership')}">
+                    <div class="info-label">Group Membership</div>
+                    <div>
+                        <span class="role-badge" th:each="group : ${#strings.arraySplit(idTokenClaims['group_membership'], ',')}" th:text="${group}">group</span>
+                    </div>
+                </div>
+            </div>
+            <div th:unless="${idTokenClaims.containsKey('roles') || idTokenClaims.containsKey('group_membership')}">
+                <p style="color: #999; font-style: italic;">No roles or group memberships found in token</p>
+            </div>
+        </div>
+        
         <!-- ID Token Card -->
         <div class="card card-full" th:if="${idToken}">
             <div class="card-title">
@@ -374,31 +477,26 @@
                 <div class="info-value" th:text="${idTokenExpiresAt}">-</div>
             </div>
             
-            <div class="tabs">
-                <button type="button" class="tab active" onclick="switchTab(event, 'id-raw')">Raw Token</button>
-                <button type="button" class="tab" onclick="switchTab(event, 'id-decoded')">Decoded JWT</button>
-                <button type="button" class="tab" onclick="switchTab(event, 'id-claims')">Claims</button>
-            </div>
+            <div class="section-separator"></div>
             
-            <div id="id-raw" class="tab-content active">
-                <button type="button" class="copy-btn" onclick="copyToClipboard('idTokenValue', this)">📋 Copy Token</button>
-                <div id="idTokenValue" class="token-box" th:text="${idToken}">Token here...</div>
-            </div>
+            <div class="info-label">Raw Token</div>
+            <button type="button" class="copy-btn" onclick="copyToClipboard('idTokenValue', this)">📋 Copy Token</button>
+            <div id="idTokenValue" class="token-box" th:text="${idToken}">Token here...</div>
             
-            <div id="id-decoded" class="tab-content" th:if="${decodedIdToken}">
-                <div class="info-label">Header</div>
-                <div class="json-box" th:text="${#strings.replace(#strings.replace(decodedIdToken.header.toString(), ', ', ',\n  '), '{', '{\n  ') + '\n}'}"></div>
+            <div class="section-separator" th:if="${decodedIdToken}"></div>
+            
+            <div th:if="${decodedIdToken}">
+                <div class="info-label">Decoded JWT - Header</div>
+                <div class="json-box" th:text="${decodedIdToken.header.toString()}"></div>
                 
-                <div class="info-label" style="margin-top: 20px;">Payload</div>
-                <div class="json-box" th:text="${#strings.replace(#strings.replace(decodedIdToken.payload.toString(), ', ', ',\n  '), '{', '{\n  ') + '\n}'}"></div>
-                
-                <div class="info-item" th:if="${decodedIdToken.signature}">
-                    <div class="info-label">Signature</div>
-                    <div class="info-value" th:text="${decodedIdToken.signature}">-</div>
-                </div>
+                <div class="info-label" style="margin-top: 20px;">Decoded JWT - Payload</div>
+                <div class="json-box" th:text="${decodedIdToken.payload.toString()}"></div>
             </div>
             
-            <div id="id-claims" class="tab-content" th:if="${idTokenClaims}">
+            <div class="section-separator" th:if="${idTokenClaims}"></div>
+            
+            <div th:if="${idTokenClaims}">
+                <div class="info-label">All ID Token Claims</div>
                 <ul class="claims-list">
                     <li th:each="claim : ${idTokenClaims}">
                         <span class="claim-key" th:text="${claim.key}">key</span>
@@ -430,27 +528,20 @@
                 <div class="info-value" th:text="${accessTokenExpiresAt}">-</div>
             </div>
             
-            <div class="tabs">
-                <button type="button" class="tab active" onclick="switchTab(event, 'access-raw')">Raw Token</button>
-                <button type="button" class="tab" onclick="switchTab(event, 'access-decoded')">Decoded JWT</button>
-            </div>
+            <div class="section-separator"></div>
             
-            <div id="access-raw" class="tab-content active">
-                <button type="button" class="copy-btn" onclick="copyToClipboard('accessTokenValue', this)">📋 Copy Token</button>
-                <div id="accessTokenValue" class="token-box" th:text="${accessToken}">Token here...</div>
-            </div>
+            <div class="info-label">Raw Token</div>
+            <button type="button" class="copy-btn" onclick="copyToClipboard('accessTokenValue', this)">📋 Copy Token</button>
+            <div id="accessTokenValue" class="token-box" th:text="${accessToken}">Token here...</div>
             
-            <div id="access-decoded" class="tab-content" th:if="${decodedAccessToken}">
-                <div class="info-label">Header</div>
+            <div class="section-separator" th:if="${decodedAccessToken}"></div>
+            
+            <div th:if="${decodedAccessToken}">
+                <div class="info-label">Decoded JWT - Header</div>
                 <div class="json-box" th:text="${#strings.replace(#strings.replace(decodedAccessToken.header.toString(), ', ', ',\n  '), '{', '{\n  ') + '\n}'}"></div>
                 
-                <div class="info-label" style="margin-top: 20px;">Payload</div>
+                <div class="info-label" style="margin-top: 20px;">Decoded JWT - Payload</div>
                 <div class="json-box" th:text="${#strings.replace(#strings.replace(decodedAccessToken.payload.toString(), ', ', ',\n  '), '{', '{\n  ') + '\n}'}"></div>
-                
-                <div class="info-item" th:if="${decodedAccessToken.signature}">
-                    <div class="info-label">Signature</div>
-                    <div class="info-value" th:text="${decodedAccessToken.signature}">-</div>
-                </div>
             </div>
         </div>
         
@@ -472,30 +563,6 @@
     </div>
     
     <script>
-        function switchTab(event, tabId) {
-            event.preventDefault();
-            
-            // Get the parent card
-            const card = event.currentTarget.closest('.card');
-            
-            // Hide all tab contents in this card
-            const contents = card.querySelectorAll('.tab-content');
-            contents.forEach(content => content.classList.remove('active'));
-            
-            // Remove active class from all tabs in this card
-            const tabs = card.querySelectorAll('.tab');
-            tabs.forEach(tab => tab.classList.remove('active'));
-            
-            // Show selected tab content
-            const targetContent = card.querySelector('#' + tabId);
-            if (targetContent) {
-                targetContent.classList.add('active');
-            }
-            
-            // Mark tab as active
-            event.currentTarget.classList.add('active');
-        }
-        
         function copyToClipboard(elementId, buttonElement) {
             const element = document.getElementById(elementId);
             if (!element) {

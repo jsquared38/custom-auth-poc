@@ -291,6 +291,118 @@ else
 fi
 echo ""
 
+# Get the client's internal ID
+echo "🔍 Getting client internal ID..."
+CLIENT_ID=$(curl -s -X GET "${KEYCLOAK_URL}/admin/realms/${REALM}/clients?clientId=spring-authorization-server" \
+    -H "Authorization: Bearer ${TOKEN}" | jq -r '.[0].id')
+
+if [ -z "$CLIENT_ID" ] || [ "$CLIENT_ID" = "null" ]; then
+    echo "❌ Failed to get client ID"
+    exit 1
+fi
+echo "✅ Got client ID: $CLIENT_ID"
+echo ""
+
+# Add protocol mappers for roles
+echo "🗺️  Adding protocol mappers for roles..."
+
+# Mapper 1: Realm Roles to 'roles' claim
+echo "  Adding realm roles mapper..."
+ROLES_MAPPER_EXISTS=$(curl -s -X GET "${KEYCLOAK_URL}/admin/realms/${REALM}/clients/${CLIENT_ID}/protocol-mappers/models" \
+    -H "Authorization: Bearer ${TOKEN}" | jq -r '.[] | select(.name=="realm-roles") | .id')
+
+if [ -z "$ROLES_MAPPER_EXISTS" ] || [ "$ROLES_MAPPER_EXISTS" = "null" ]; then
+    ROLES_MAPPER_RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "${KEYCLOAK_URL}/admin/realms/${REALM}/clients/${CLIENT_ID}/protocol-mappers/models" \
+        -H "Authorization: Bearer ${TOKEN}" \
+        -H "Content-Type: application/json" \
+        -d '{
+            "name": "realm-roles",
+            "protocol": "openid-connect",
+            "protocolMapper": "oidc-usermodel-realm-role-mapper",
+            "config": {
+                "claim.name": "roles",
+                "jsonType.label": "String",
+                "multivalued": "true",
+                "access.token.claim": "true",
+                "id.token.claim": "true",
+                "userinfo.token.claim": "true"
+            }
+        }')
+    ROLES_MAPPER_HTTP_CODE=$(echo "$ROLES_MAPPER_RESPONSE" | tail -n1)
+    if [ "$ROLES_MAPPER_HTTP_CODE" != "201" ]; then
+        echo "    ⚠️  Could not add realm roles mapper (HTTP $ROLES_MAPPER_HTTP_CODE)"
+    else
+        echo "    ✅ Realm roles mapper added"
+    fi
+else
+    echo "    ✅ Realm roles mapper already exists"
+fi
+
+# Mapper 2: Realm Roles to 'realm_access.roles' claim (standard Keycloak format)
+echo "  Adding realm_access mapper..."
+REALM_ACCESS_MAPPER_EXISTS=$(curl -s -X GET "${KEYCLOAK_URL}/admin/realms/${REALM}/clients/${CLIENT_ID}/protocol-mappers/models" \
+    -H "Authorization: Bearer ${TOKEN}" | jq -r '.[] | select(.name=="realm-access-roles") | .id')
+
+if [ -z "$REALM_ACCESS_MAPPER_EXISTS" ] || [ "$REALM_ACCESS_MAPPER_EXISTS" = "null" ]; then
+    REALM_ACCESS_MAPPER_RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "${KEYCLOAK_URL}/admin/realms/${REALM}/clients/${CLIENT_ID}/protocol-mappers/models" \
+        -H "Authorization: Bearer ${TOKEN}" \
+        -H "Content-Type: application/json" \
+        -d '{
+            "name": "realm-access-roles",
+            "protocol": "openid-connect",
+            "protocolMapper": "oidc-usermodel-realm-role-mapper",
+            "config": {
+                "claim.name": "realm_access.roles",
+                "jsonType.label": "String",
+                "multivalued": "true",
+                "access.token.claim": "true",
+                "id.token.claim": "true",
+                "userinfo.token.claim": "true"
+            }
+        }')
+    REALM_ACCESS_MAPPER_HTTP_CODE=$(echo "$REALM_ACCESS_MAPPER_RESPONSE" | tail -n1)
+    if [ "$REALM_ACCESS_MAPPER_HTTP_CODE" != "201" ]; then
+        echo "    ⚠️  Could not add realm_access mapper (HTTP $REALM_ACCESS_MAPPER_HTTP_CODE)"
+    else
+        echo "    ✅ Realm_access mapper added"
+    fi
+else
+    echo "    ✅ Realm_access mapper already exists"
+fi
+
+# Mapper 3: group_membership mapper for compatibility
+echo "  Adding group_membership mapper..."
+GROUP_MAPPER_EXISTS=$(curl -s -X GET "${KEYCLOAK_URL}/admin/realms/${REALM}/clients/${CLIENT_ID}/protocol-mappers/models" \
+    -H "Authorization: Bearer ${TOKEN}" | jq -r '.[] | select(.name=="group-membership") | .id')
+
+if [ -z "$GROUP_MAPPER_EXISTS" ] || [ "$GROUP_MAPPER_EXISTS" = "null" ]; then
+    GROUP_MAPPER_RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "${KEYCLOAK_URL}/admin/realms/${REALM}/clients/${CLIENT_ID}/protocol-mappers/models" \
+        -H "Authorization: Bearer ${TOKEN}" \
+        -H "Content-Type: application/json" \
+        -d '{
+            "name": "group-membership",
+            "protocol": "openid-connect",
+            "protocolMapper": "oidc-usermodel-realm-role-mapper",
+            "config": {
+                "claim.name": "group_membership",
+                "jsonType.label": "String",
+                "multivalued": "true",
+                "access.token.claim": "true",
+                "id.token.claim": "true",
+                "userinfo.token.claim": "true"
+            }
+        }')
+    GROUP_MAPPER_HTTP_CODE=$(echo "$GROUP_MAPPER_RESPONSE" | tail -n1)
+    if [ "$GROUP_MAPPER_HTTP_CODE" != "201" ]; then
+        echo "    ⚠️  Could not add group_membership mapper (HTTP $GROUP_MAPPER_HTTP_CODE)"
+    else
+        echo "    ✅ Group_membership mapper added"
+    fi
+else
+    echo "    ✅ Group_membership mapper already exists"
+fi
+echo ""
+
 echo "🎉 Keycloak configuration complete!"
 echo ""
 echo "📝 Next steps:"
